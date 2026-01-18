@@ -1,0 +1,24 @@
+﻿@using TravelTripProject.Models.Siniflar
+@model List<Blog>
+
+<div class="con-bot">
+    @{ int i = 0; }
+    @foreach (var item in Model)
+    {
+        i++;<div class="@(i == 3 ? "right" : "left")">
+            <div class="bot-left">
+                <img src="@item.BlogImage" alt="" style="width:100%; height:150px; object-fit:cover;" />
+            </div>
+            <div class="left-text">
+                <h4>@item.Baslik</h4>
+                <span class="doller">@item.Tarih.ToString("dd.MM.yyyy")</span>
+
+                <p>@(item.Aciklama.Length > 50 ? item.Aciklama.Substring(0, 50) + "..." : item.Aciklama)</p>
+
+                <p><a href="/Blog/BlogDetay/@item.ID"><span class="read">Devamını Oku >></span></a></p>
+            </div>
+        </div>
+    }
+
+    <div class="clear"></div>
+</div>

@@ -1,110 +1,107 @@
-﻿
+﻿@model TravelTripProject.Models.Siniflar.BlogYorum
 @{
     ViewBag.Title = "BlogDetay";
     Layout = "~/Views/Shared/_TestLayout.cshtml";
 }
 
-<!--
-Author: W3layouts
-Author URL: http://w3layouts.com
-License: Creative Commons Attribution 3.0 Unported
-License URL: http://creativecommons.org/licenses/by/3.0/
--->
 <!DOCTYPE HTML>
 <html>
 <head>
-    <title>Personal Blog a Blogging Category Flat Bootstarp  Responsive Website Template | Single :: w3layouts</title>
+    <title>Blog Detay</title>
     <link href="~/web2/css/bootstrap.css" rel='stylesheet' type='text/css' />
     <link href="~/web2/css/style.css" rel='stylesheet' type='text/css' />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="keywords" content="Personal Blog Responsive web template, Bootstrap Web Templates, Flat Web Templates, Andriod Compatible web template,
-	Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, SonyErricsson, Motorola web design" />
     <script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
-    <!----webfonts---->
+
     <link href='http://fonts.googleapis.com/css?family=Oswald:100,400,300,700' rel='stylesheet' type='text/css'>
     <link href='http://fonts.googleapis.com/css?family=Lato:100,300,400,700,900,300italic' rel='stylesheet' type='text/css'>
-    <!----//webfonts---->
+
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-    <!--end slider -->
-    <!--script-->
-   
 </head>
 <body>
-    <!---header---->
-    <div class="header">
-      
-    </div>
-    <!--/header-->
+    <div class="header"></div>
+
     <div class="single">
         <div class="container">
             <div class="col-md-8 single-main">
+
                 <div class="single-grid">
-                    <img src="~/web2/images/post1.jpg" alt="" />
-                    <p>
-                        lorem ipsum is
-                    </p>
+                    @foreach (var item in Model.Deger1)
+                    {
+                        <img src="@item.BlogImage" alt="" style="width:100%; height:400px; object-fit:cover; margin-bottom:20px" />
+                        <h2>@item.Baslik</h2>
+                        <p>
+                            @item.Aciklama
+                        </p>
+                    }
                 </div>
-                <ul class="comment-list">
-                    <li>
-                        <img src="~/web2/images/avatar.png" class="img-responsive" alt="">
-                        <div class="desc">
-                            <p>yorum yazılacak</p>
-                        </div>
-                        <div class="clearfix"></div>
-                    </li>
 
+                <br /><br />
+
+                @if (Model.Deger2.Count() > 0)
+                {
+                    <h3>Yorumlar (@Model.Deger2.Count())</h3>
+                }
+                else
+                {
+                    <h3>Henüz Yorum Yapılmamış</h3>
+                }
+
+                <ul class="comment-list" style="list-style: none; padding: 0; margin-top: 20px;">
+                    @foreach (var item in Model.Deger2)
+                    {
+                        <li style="border-bottom: 1px solid #eee; margin-bottom: 20px; padding-bottom: 20px;">
+                            <div class="media">
+                                <div class="media-left">
+                                    <img src="~/web2/images/avatar.png" class="img-responsive" style="width: 64px; height: 64px; border-radius: 50%; border: 2px solid #eee;" alt="">
+                                </div>
+
+                                <div class="media-body" style="padding-left: 15px;">
+                                    <h4 class="media-heading" style="color: #2c3e50; font-weight: bold; font-size: 16px; margin-top: 5px; margin-bottom: 5px;">
+                                        @item.KullaniciAdi
+                                    </h4>
+
+                                    <p style="color: #555; font-size: 14px; line-height: 1.6; margin: 0;">
+                                        @item.Yorum
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    }
                 </ul>
-                <ul class="comment-list">
-                    <li>
-                        <img src="~/web2/images/avatar.png" class="img-responsive" alt="">
-                        <div class="desc">
-                            <p>yorum yazılacak</p>
-                        </div>
-                        <div class="clearfix"></div>
-                    </li>
 
-                </ul>
-
-                <div class="content-form">
-                    <h3>Leave a comment</h3>
+                <div class="content-form" style="background-color:#f9f9f9; padding:20px; border-radius:5px; margin-top:30px;">
+                    <h3 style="margin-top:0;">Bir Yorum Yapın</h3>
                     <form>
-                        <input type="text" placeholder="Name" required />
-                        <input type="text" placeholder="Email" required />
-                        <input type="text" placeholder="Phone" required />
-                        <textarea placeholder="Message"></textarea>
-                        <input type="submit" value="SEND" />
+                        <input type="text" placeholder="Kullanıcı Adı" required style="width:100%; margin-bottom:10px; padding:10px; border:1px solid #ddd; border-radius:4px;" />
+                        <input type="text" placeholder="Mail Adresi" required style="width:100%; margin-bottom:10px; padding:10px; border:1px solid #ddd; border-radius:4px;" />
+                        <textarea placeholder="Yorumunuz..." style="width:100%; height:100px; margin-bottom:10px; padding:10px; border:1px solid #ddd; border-radius:4px;"></textarea>
+                        <input type="submit" value="GÖNDER" style="background-color:#2c3e50; color:white; padding:10px 20px; border:none; border-radius:4px; cursor:pointer;" />
                     </form>
                 </div>
             </div>
 
             <div class="col-md-4 side-content">
                 <div class="recent">
-                    <h3>RECENT POSTS</h3>
+                    <h3>SON BLOGLAR</h3>
                     <ul>
-                        <li><a href="#">Aliquam tincidunt mauris</a></li>
-                        <li><a href="#">Vestibulum auctor dapibus  lipsum</a></li>
-                        <li><a href="#">Nunc dignissim risus consecu</a></li>
-                        <li><a href="#">Cras ornare tristiqu</a></li>
+                        <li><a href="#">Roma Gezisi</a></li>
+                        <li><a href="#">Paris Turu</a></li>
+                        <li><a href="#">Lyon Mutfağı</a></li>
                     </ul>
                 </div>
                 <div class="comments">
-                    <h3>RECENT COMMENTS</h3>
+                    <h3>SON YORUMLAR</h3>
                     <ul>
-                        <li><a href="#">Amada Doe </a> on <a href="#">Hello World!</a></li>
-                        <li><a href="#">Peter Doe </a> on <a href="#"> Photography</a></li>
-                        <li><a href="#">Steve Roberts  </a> on <a href="#">HTML5/CSS3</a></li>
+                        <li><a href="#">Ahmet </a> - <a href="#">Roma</a></li>
+                        <li><a href="#">Mehmet </a> - <a href="#">Paris</a></li>
                     </ul>
                 </div>
-               
             </div>
+
             <div class="clearfix"></div>
         </div>
     </div>
-    
-    </body>
+</body>
 </html>
-  
-
-
-
