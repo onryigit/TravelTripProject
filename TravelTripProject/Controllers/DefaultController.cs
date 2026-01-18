@@ -27,5 +27,16 @@ namespace TravelTripProject.Controllers
             return PartialView(degerler);
 
         }
+        public PartialViewResult Partial2()
+        {
+            var degerler = c.Blogs.ToList();
+            return PartialView(degerler);
+
+        }
+        public PartialViewResult Partial3()
+        {
+            var degerler = c.Blogs.ToList();
+            return PartialView(degerler);
+        }
     }
 }

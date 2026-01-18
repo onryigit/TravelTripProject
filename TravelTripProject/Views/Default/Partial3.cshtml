@@ -1,0 +1,34 @@
+﻿@using TravelTripProject.Models.Siniflar
+@model List<Blog>
+
+<div class="padding1">
+    <h4>En Beğendiğim Yerler</h4>
+
+    <div class="box-left">
+        @foreach (var item in Model.Take(3))
+        {
+            <div class="bot-img">
+                <img src="@item.BlogImage" alt="" style="width:100%; height:120px; object-fit:cover;" />
+            </div>
+            <div class="bot-desc">
+                <p>@(item.Aciklama.Length > 80 ? item.Aciklama.Substring(0, 80) + "..." : item.Aciklama)</p>
+            </div>
+            <div class="clear"></div>
+        }
+    </div>
+
+    <div class="box1-left">
+        @foreach (var item in Model.Skip(3).Take(3))
+        {
+            <div class="bot-img">
+                <img src="@item.BlogImage" alt="" style="width:100%; height:120px; object-fit:cover;" />
+            </div>
+            <div class="bot-desc1">
+                <p>@(item.Aciklama.Length > 80 ? item.Aciklama.Substring(0, 80) + "..." : item.Aciklama)</p>
+            </div>
+            <div class="clear"></div>
+        }
+    </div>
+
+    <div class="clear"></div>
+</div>

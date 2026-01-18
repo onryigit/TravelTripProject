@@ -177,7 +177,10 @@
     <Content Include="web2\contact.html" />
     <Content Include="web2\css\bootstrap.css" />
     <Content Include="web2\css\style.css" />
+    <Content Include="web2\images\amsterdam.jpg" />
     <Content Include="web2\images\avatar.png" />
+    <Content Include="web2\images\belcika.jpg" />
+    <Content Include="web2\images\bruksel.jpg" />
     <Content Include="web2\images\eiffel.jpg" />
     <Content Include="web2\images\food.jpg" />
     <Content Include="web2\images\food2.jpg" />
@@ -191,7 +194,10 @@
     <Content Include="web2\images\post2.jpg" />
     <Content Include="web2\images\post3.jpg" />
     <Content Include="web2\images\roma.jpg" />
+    <Content Include="web2\images\rotterdam.jpg" />
     <Content Include="web2\images\search.png" />
+    <Content Include="web2\images\veda.jpg" />
+    <Content Include="web2\images\yolculuk.jpg" />
     <Content Include="web2\index.html" />
     <Content Include="web2\js\easing.js" />
     <Content Include="web2\js\jquery.min.js" />
@@ -268,6 +274,8 @@
     <Content Include="Views\Blog\Index.cshtml" />
     <Content Include="Views\Blog\BlogDetay.cshtml" />
     <Content Include="Views\Default\Partial1.cshtml" />
+    <Content Include="Views\Default\Partial2.cshtml" />
+    <Content Include="Views\Default\Partial3.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
