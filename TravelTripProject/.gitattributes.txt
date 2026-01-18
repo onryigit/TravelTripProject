@@ -1,0 +1,17 @@
+# HTML, CSS ve JS dosyalarini genel olarak istatistikte sayma
+*.js linguist-vendored
+*.css linguist-vendored
+*.html linguist-vendored
+*.cshtml linguist-vendored
+
+# Hazir tema klasorlerini tamamen yok say
+web/** linguist-vendored
+web2/** linguist-vendored
+
+# Diger standart klasorler
+Scripts/** linguist-vendored
+Content/** linguist-vendored
+fonts/** linguist-vendored
+
+# C# dosyalarini on plana cikar
+*.cs linguist-detectable=true
