@@ -29,7 +29,7 @@ namespace TravelTripProject.Controllers
         }
         public PartialViewResult Partial2()
         {
-            var degerler = c.Blogs.ToList();
+            var degerler = c.Blogs.Take(10).ToList();
             return PartialView(degerler);
 
         }
