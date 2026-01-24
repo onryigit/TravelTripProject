@@ -436,16 +436,17 @@ font-family: 'Lato', sans-serif;
 .desc p a:hover{
 color: #848484;
 }
-.content-form form input[type="text"], .content-form form textarea {
-padding: 10px 15px;
-width: 100%;
-color: #333;
-font-size: 1em;
-border: 1px solid #F6F1DE;
-font-family: 'Lato', sans-serif;
-outline: none;
-display: block;
-margin: 10px 0;
+
+.content-form form input[type="text"], .content-form form input[type="email"], .content-form form textarea {
+	padding: 10px 15px;
+	width: 100%;
+	color: #333;
+	font-size: 1em;
+	border: 1px solid #F6F1DE; 
+	font-family: 'Lato', sans-serif;
+	outline: none;
+	display: block;
+	margin: 10px 0;
 }
 .content-form form textarea {
 height: 200px;
@@ -905,4 +906,5 @@ height: 135px;
 .content-form h3 {
 font-size: 1.1em;
 }
+
 }

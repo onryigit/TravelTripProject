@@ -1,0 +1,33 @@
+﻿@model TravelTripProject.Models.Siniflar.Yorumlar
+@{
+    ViewBag.Title = "YorumGetir";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h4>Yorum Güncelleme Sayfası</h4>
+<br />
+
+@using (Html.BeginForm("YorumGuncelle", "Admin", FormMethod.Post))
+{
+    @Html.LabelFor(x => x.ID)
+    @Html.TextBoxFor(x => x.ID, new { @class = "form-control", @readonly = "readonly" })
+    <br />
+
+    @Html.Label("Kullanıcı Adı")
+    @Html.TextBoxFor(x => x.KullaniciAdi, new { @class = "form-control" })
+    <br />
+
+    @Html.Label("Mail Adresi")
+    @Html.TextBoxFor(x => x.Mail, new { @class = "form-control" })
+    <br />
+
+    @Html.Label("Yorum İçeriği")
+    @Html.TextAreaFor(x => x.Yorum, 5, 1, new { @class = "form-control" })
+    <br />
+
+    @Html.Label("İlgili Blog ID")
+    @Html.TextBoxFor(x => x.Blogid, new { @class = "form-control", @readonly = "readonly" })
+    <br />
+
+    <button class="btn btn-success">Yorumu Güncelle</button>
+}

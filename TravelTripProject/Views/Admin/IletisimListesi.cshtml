@@ -1,0 +1,39 @@
+﻿@using TravelTripProject.Models.Siniflar
+@model List<iletisim>
+
+@{
+    ViewBag.Title = "IletisimListesi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Gelen Mesajlar</h2>
+<br />
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Gönderen</th>
+            <th>Konu</th>
+            <th>Mail</th>
+            <th>Mesaj</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@x.ID</td>
+                <td>@x.AdSoyad</td>
+                <td>@x.Konu</td>
+                <td>@x.Mail</td>
+                <td>
+                    @(x.Mesaj.Length > 30 ? x.Mesaj.Substring(0, 34) + "..." : x.Mesaj)
+                </td>
+                <td>
+                    <a href="/Admin/IletisimSil/@x.ID" class="btn btn-danger" onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?')">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

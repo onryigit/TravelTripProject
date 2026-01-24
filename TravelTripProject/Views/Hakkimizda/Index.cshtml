@@ -1,0 +1,20 @@
+﻿@using TravelTripProject.Models.Siniflar
+@model List<Hakkimizda>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<div class="about-content">
+    <div class="container">
+        @foreach (var x in Model)
+        {
+            <h2>Hakkımızda</h2>
+            <div class="about-grid">
+                <img src="@x.FotoUrl" class="img-responsive" alt="Hakkımızda Resmi" />
+
+                <p style="margin-top:20px;">@x.Aciklama</p>
+            </div>
+        }
+    </div>
+</div>

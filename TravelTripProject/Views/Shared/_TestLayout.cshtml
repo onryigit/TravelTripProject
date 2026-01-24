@@ -1,18 +1,11 @@
-﻿
-@{
+﻿@{
     Layout = null;
 }
 
-<!--
-Author: W3layouts
-Author URL: http://w3layouts.com
-License: Creative Commons Attribution 3.0 Unported
-License URL: http://creativecommons.org/licenses/by/3.0/
--->
 <!DOCTYPE HTML>
 <html>
 <head>
-    <title>Free Easy-Trip Website Template | Home :: w3layouts</title>
+    <title>Tatil Seyahat Blogu</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link rel="stylesheet" href="~/web/css/style.css" type="text/css" media="all" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -20,27 +13,40 @@ License URL: http://creativecommons.org/licenses/by/3.0/
     <script src="~/web/js/jquery.min.js"></script>
     <script src="~/web/js/responsiveslides.min.js"></script>
 
-    <script>// You can also use "$(window).load(function() {"
-    $(function () {
-      // Slideshow 1
-      $("#slider1").responsiveSlides({
-         auto: true,
-		 nav: true,
-		 speed: 500,
-		 namespace: "callbacks",
-      });
-    });</script>
+    <script>
+        $(function () {
+            $("#slider1").responsiveSlides({
+                auto: true,
+                nav: true,
+                speed: 500,
+                namespace: "callbacks",
+            });
+        });
+    </script>
+
+    <style>
+        
+        #nav li a.active {
+           
+            color: #f0ad4e !important; 
+
+            font-weight: bold; 
+            border-bottom: 2px solid #f0ad4e; 
+        }
+    </style>
 </head>
 <body>
     <div class="header">
         <div class="wrap">
-            <div class="logo"><a href="index.html"><img src="~/web/images/logo.png" alt="" /></a></div>
+            <div class="logo">
+                <a href="/Default/Index"><img src="~/web/images/logo.png" alt="" style="width: 245px; height: auto;" /></a>
+            </div>
             <div class="con-right">
                 <div class="grid1-l-img">
-                    <img src="~/web/images/contact.png" alt="">
+                    <img src="~/web/images/contact.png" alt="" style="filter: brightness(0) !important; width: 25px; height: 25px; display: inline-block;">
                 </div>
                 <div class="grid1-l-desc">
-                    <p>Whatsapp : +91 00000-55555</p>
+                    <p style="color: #000 !important; font-weight: bold;">Whatsapp : +90 555 55 00 00</p>
                 </div>
                 <div class="clear"></div>
             </div>
@@ -52,28 +58,41 @@ License URL: http://creativecommons.org/licenses/by/3.0/
             <ul id="nav">
                 <li><a href="/Default/Index">Ana Sayfa</a></li>
                 <li><a class="hsubs" href="/About/Index">Hakkımızda</a></li>
-                <li>
-                    <a class="hsubs" href="destinations.html">Rehber</a>
-                    <ul class="subs">
-                        <li><a href="#">Oteller</a></li>
-                        <li><a href="#">Restoranlar</a></li>
-                        <li><a href="#">Müzeler</a></li>
-                    </ul>
-                </li>
-                <li><a class="hsubs" href="/Blog/Index/">Bloğum</a></li>
-                <li><a href="contact.html">İletişim</a></li>
+                <li><a class="hsubs" href="/Blog/Index">Blogum</a></li>
+                <li><a href="/Iletisim/Index">İletişim</a></li>
             </ul>
         </div>
     </div>
-    <div class"content">
+    <div class="content">
         @RenderBody()
     </div>
     <div class="footer-bottom">
         <div class="wrap">
             <div class="copy">
-                <p>&copy; 2026 Tatil-Seyahat. Tüm Hakları Saklıdır | Design by <a href="http://w3layouts.com">Yiğit Öner</a></p>
+                <p>&copy; @DateTime.Now.Year Tatil-Seyahat. Tüm Hakları Saklıdır | Design by <a href="http://w3layouts.com">Yiğit Öner</a></p>
             </div>
         </div>
     </div>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+         
+            var currentUrl = window.location.pathname;
+
+           
+            $("#nav li a").each(function () {
+                var thisHref = $(this).attr("href");
+
+              
+                if (currentUrl.indexOf(thisHref) !== -1 && thisHref !== "/") {
+                    $(this).addClass("active");
+                }
+               
+                else if ((currentUrl === "/" || currentUrl === "") && thisHref.indexOf("Default") !== -1) {
+                    $(this).addClass("active");
+                }
+            });
+        });
+    </script>
 </body>
 </html>

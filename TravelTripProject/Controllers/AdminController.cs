@@ -7,10 +7,12 @@ using TravelTripProject.Models.Siniflar;
 
 namespace TravelTripProject.Controllers
 {
+    [Authorize]
     public class AdminController : Controller
     {
         // GET: Admin
         Context c = new Context();
+       
         public ActionResult Index()
         {
             var degerler = c.Blogs.ToList();
@@ -52,6 +54,80 @@ namespace TravelTripProject.Controllers
 
             c.SaveChanges();
             return RedirectToAction("Index");
+        }
+        public ActionResult YorumListesi()
+        {
+            var yorumlar = c.Yorumlars.ToList();
+            return View(yorumlar);  
+        }
+        public ActionResult YorumSil(int id)
+        {
+            var b= c.Yorumlars.Find(id);
+            c.Yorumlars.Remove(b); 
+            c.SaveChanges();
+            return RedirectToAction("YorumListesi");
+        }
+    
+        public ActionResult YorumGetir(int id)
+        {
+            var yr = c.Yorumlars.Find(id);
+            return View("YorumGetir", yr);
+        }
+
+       
+        [HttpPost]
+        public ActionResult YorumGuncelle(Yorumlar y)
+        {
+            var yrm = c.Yorumlars.Find(y.ID);
+
+        
+            yrm.KullaniciAdi = y.KullaniciAdi;
+            yrm.Mail = y.Mail;
+            yrm.Yorum = y.Yorum;
+
+            c.SaveChanges();
+            return RedirectToAction("YorumListesi");
+        }
+        
+        public ActionResult HakkimizdaListesi()
+        {
+            var degerler = c.Hakkimizdas.ToList();
+            return View(degerler);
+        }
+
+        
+        public ActionResult HakkimizdaGetir(int id)
+        {
+            var h = c.Hakkimizdas.Find(id);
+            return View("HakkimizdaGetir", h);
+        }
+
+       
+        [HttpPost]
+        public ActionResult HakkimizdaGuncelle(Hakkimizda h)
+        {
+            var hak = c.Hakkimizdas.Find(h.ID);
+            hak.FotoUrl = h.FotoUrl;
+            hak.Aciklama = h.Aciklama;
+            c.SaveChanges();
+            return RedirectToAction("HakkimizdaListesi");
+        }
+       
+
+        public ActionResult IletisimListesi()
+        {
+            
+            var mesajlar = c.iletisims.ToList();
+            return View(mesajlar);
+        }
+
+        public ActionResult IletisimSil(int id)
+        {
+            
+            var b = c.iletisims.Find(id);
+            c.iletisims.Remove(b);
+            c.SaveChanges();
+            return RedirectToAction("IletisimListesi");
         }
     }
 }

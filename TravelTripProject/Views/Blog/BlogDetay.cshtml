@@ -73,21 +73,8 @@
                   @Html.Action("YorumYap","Blog")  
                 </div>
             <div class="col-md-4 side-content">
-                <div class="recent">
-                    <h3>SON BLOGLAR</h3>
-                    <ul>
-                        <li><a href="#">Roma Gezisi</a></li>
-                        <li><a href="#">Paris Turu</a></li>
-                        <li><a href="#">Lyon Mutfağı</a></li>
-                    </ul>
-                </div>
-                <div class="comments">
-                    <h3>SON YORUMLAR</h3>
-                    <ul>
-                        <li><a href="#">Ahmet </a> - <a href="#">Roma</a></li>
-                        <li><a href="#">Mehmet </a> - <a href="#">Paris</a></li>
-                    </ul>
-                </div>
+                @Html.Action("SonBloglar", "Blog")
+
             </div>
 
             <div class="clearfix"></div>

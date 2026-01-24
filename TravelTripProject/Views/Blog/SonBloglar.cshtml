@@ -1,0 +1,12 @@
+﻿@using TravelTripProject.Models.Siniflar
+@model List<Blog>
+
+<div class="recent">
+    <h3>SON BLOGLAR</h3>
+    <ul>
+        @foreach (var x in Model)
+        {
+            <li><a href="/Blog/BlogDetay/@x.ID">@x.Baslik</a></li>
+        }
+    </ul>
+</div>
